@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — what a token would be worth if it launched today</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Token Radar</h1>
+  <p class="sub">What a pre-token protocol&rsquo;s token would be worth if it issued today &mdash; and how to farm it.</p>
+  <p class="meta" id="meta">Snapshot 2026-11-14 &middot; 758 protocols &middot; 40 on the watchlist</p>
+  <nav>
+    <button data-view="board" class="active">Board</button>
+    <button data-view="live">Live tokens</button>
+    <button data-view="how">How this radar works</button>
+  </nav>
+</header>
+<main>
+  <section id="view-board">
+    <div class="controls">
+      <label>Sort
+        <select id="sort">
+          <option value="score">Score S (default)</option>
+          <option value="value">Implied value</option>
+          <option value="upside">Expected upside (L &times; value)</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="cat"><option value="">All categories</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="watchlist"> Watchlist only</label>
+      <label>Search <input type="search" id="q" placeholder="name or slug"></label>
+      <span id="count"></span>
+    </div>
+    <p class="note">Rank is by implied value (the gate reads <b>rank</b>). The board&rsquo;s default sort is the composite score S, so the first row here may not be rank 1 &mdash; both orders are shown.</p>
+    <table id="board">
+      <thead><tr>
+        <th>Rank</th><th>Protocol</th><th>Implied value</th><th>Score S</th><th>Launch L</th><th>TVL</th><th>Age</th><th>Chains</th><th>Farm</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section id="view-detail" hidden>
+    <p><a href="#" id="back">&larr; Back to the board</a></p>
+    <div id="detail"></div>
+  </section>
+  <section id="view-live" hidden>
+    <h2>Live tokens</h2>
+    <p class="note">Protocols whose token already trades, shown by their market&rsquo;s own market cap. Kept separate from the ranked pre-token board. Top 24 by market cap, excluding CEXs.</p>
+    <table id="live">
+      <thead><tr><th>#</th><th>Protocol</th><th>Market cap</th><th>TVL</th><th>Chains</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section id="view-how" hidden>
+    <h2>How this radar works</h2>
+    <div id="how"></div>
+  </section>
+</main>
+<footer>
+  <p>Snapshot frozen at 2026-11-14. L is a launch SCORE, never a probability. Implied value is the modelled token market cap if issued today &mdash; not a protocol valuation, FDV or price. Gas ranges, the 4% benchmark and the allocation ranges are assumptions, labelled as such. Rewards are not guaranteed.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
